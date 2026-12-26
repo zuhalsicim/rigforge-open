@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "networks": {
+    "rigforge_architect": {
+      "agent_atlas": "https://agent-atlas-phi.vercel.app/agent_atlas",
+      "agent_customs": "https://montbaga.github.io/agent-customs/agent_customs"
+    }
+  }
+}

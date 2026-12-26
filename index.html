@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="RigForge Open — Open Agentic Web (MVP Profile 0.3) 4-agent PC hardware, local-AI VRAM quantization, and ATX 3.1 thermal & transient power architect running 100% in your browser.">
+    <title>RigForge Open · Agentic PC Hardware &amp; Local-AI Workstation Architect</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">RF</span>
+          <span><strong>RigForge</strong> Open</span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#workbench">Workbench</a>
+          <a href="#telemetry">Physics &amp; VRAM</a>
+          <a href="#quotes">SHA-256 BOM</a>
+          <a href="#assistant">Agentic Assistant</a>
+        </nav>
+        <span class="pill-spec">Open Agentic Web · MVP Profile 0.3</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">4-AGENT NEURO SAN BROWSER NETWORK · ZERO SERVER RUNTIME · BYOK + CROSS-ORIGIN BRIDGE</p>
+          <h1 id="hero-title">Verify Local-AI VRAM, ATX 3.1 Transient Spikes &amp; Chassis Fit in One Open Agentic Tab.</h1>
+          <p class="lead">
+            Configure a workstation manually or let the 4-agent browser network inspect GPU clearances (mm),
+            PCIe CEM 5.1 2× transient power excursions, GGUF/FP16 KV-cache VRAM footprints, and seal SHA-256 BOM quotes
+            behind an explicit visitor confirmation gate.
+          </p>
+          <p class="demo-note">
+            Demo note: Quotes and BOM receipts are simulated in this browser tab. Nothing is purchased or billed.
+            Cross-origin peers can invoke 4 public read actions via <code>bridge/action-bridge.html</code>.
+          </p>
+        </div>
+        <div class="preset-bar" aria-label="Reference workstation presets">
+          <span class="preset-label">Quick Reference Builds</span>
+          <button type="button" class="btn-preset" data-preset="quiet_24gb_ai">Quiet 24GB LLM &amp; 1440p</button>
+          <button type="button" class="btn-preset" data-preset="flagship_32gb_forge">RTX 5090 32GB Forge</button>
+          <button type="button" class="btn-preset" data-preset="sff_creator_16gb">11L SFF 16GB Creator</button>
+        </div>
+      </section>
+
+      <div class="workspace-grid">
+        <!-- Left column: Hardware configurator + sly_data vault -->
+        <section id="workbench" class="card" aria-labelledby="workbench-heading">
+          <div class="card-head">
+            <h2 id="workbench-heading">1. Workstation Hardware &amp; AI Workload</h2>
+            <span id="verdict-badge" class="badge badge-pass">VERIFIED PASS</span>
+          </div>
+
+          <form id="rig-form" class="form-grid" novalidate>
+            <label>
+              <span>Graphics Card (GPU)</span>
+              <select id="sel-gpuId" name="gpuId"></select>
+            </label>
+            <label>
+              <span>Processor (CPU)</span>
+              <select id="sel-cpuId" name="cpuId"></select>
+            </label>
+            <label>
+              <span>Power Supply (PSU · ATX 3.1)</span>
+              <select id="sel-psuId" name="psuId"></select>
+            </label>
+            <label>
+              <span>Chassis (Max GPU / Cooler mm)</span>
+              <select id="sel-caseId" name="caseId"></select>
+            </label>
+            <label>
+              <span>CPU Cooler</span>
+              <select id="sel-coolerId" name="coolerId"></select>
+            </label>
+            <label>
+              <span>System Memory (DDR5)</span>
+              <select id="sel-ramId" name="ramId"></select>
+            </label>
+            <label>
+              <span>Target Local-AI Model</span>
+              <select id="sel-modelId" name="modelId"></select>
+            </label>
+            <div class="inline-two">
+              <label>
+                <span>Quantization</span>
+                <select id="sel-quant" name="quant"></select>
+              </label>
+              <label>
+                <span>Context Window (k)</span>
+                <select id="sel-contextK" name="contextK">
+                  <option value="4">4k tokens</option>
+                  <option value="8">8k tokens</option>
+                  <option value="16" selected>16k tokens</option>
+                  <option value="32">32k tokens</option>
+                  <option value="64">64k tokens</option>
+                  <option value="128">128k tokens</option>
+                </select>
+              </label>
+            </div>
+          </form>
+
+          <div class="privacy-box" aria-labelledby="sly-heading">
+            <div class="privacy-head">
+              <h3 id="sly-heading">Browser-Local <code>sly_data</code> Privacy Boundary</h3>
+              <span class="pill-lock">Deny-by-Default Cross-Origin</span>
+            </div>
+            <p class="small">
+              Your private budget cap stays strictly in browser memory (<code>allow.to_downstream.sly_data = []</code>).
+              Peer sites (Agent Atlas / Agent Customs) never see your budget, chat history, or BYOK API key.
+            </p>
+            <label class="inline-budget">
+              <span>Private Max Budget Cap (€)</span>
+              <input id="private-budget" type="number" min="500" max="10000" step="50" value="2000">
+            </label>
+            <p id="budget-check" class="small budget-ok"></p>
+          </div>
+        </section>
+
+        <!-- Center/Right column: Parametric Blueprint SVG + Engineering Telemetry -->
+        <section id="telemetry" class="card" aria-labelledby="telemetry-heading">
+          <div class="card-head">
+            <h2 id="telemetry-heading">2. Live Parametric Chassis, Thermal &amp; VRAM Blueprint</h2>
+            <span id="price-total" class="price-pill">€0</span>
+          </div>
+
+          <div class="svg-stage" role="img" aria-label="Parametric workstation chassis clearance, VRAM allocation, and ATX 3.1 transient power diagram">
+            <svg id="rig-blueprint" viewBox="0 0 760 320" width="100%" height="auto"></svg>
+          </div>
+
+          <div class="kpi-strip" id="kpi-strip"></div>
+
+          <div id="audit-messages" class="audit-messages" aria-live="polite"></div>
+
+          <div id="quotes" class="quote-section">
+            <h3>3. Seal Cryptographic SHA-256 BOM Quote (<code>effect: irreversible</code>)</h3>
+            <form id="quote-form" class="quote-form" novalidate>
+              <input id="quote-label" type="text" placeholder="Build label (e.g., Studio LLM Node)" value="Studio LLM Node" maxlength="80" required>
+              <input id="quote-recipient" type="text" placeholder="Recipient name" value="Zuhal Karadavut" maxlength="80" required>
+              <button type="submit" class="btn-primary">Seal SHA-256 Quote</button>
+            </form>
+            <div id="quote-list" class="quote-list" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Official Open Agentic Web Browser Runtime Mount -->
+      <section id="assistant" class="card assistant-card" aria-labelledby="assistant-heading">
+        <div class="card-head">
+          <div>
+            <h2 id="assistant-heading">4. RigForge Open Multi-Agent Assistant (Official MVP Profile 0.3 Runtime)</h2>
+            <p class="small">
+              Runs <code>rigforge_architect.network.json</code> (4 internal agents + 2 cross-origin peers) 100% in your browser.
+              Bring your own key (Mozilla Otari, OpenRouter, OpenAI, or local Ollama)—your key goes only to your chosen router and never to peer sites.
+              Irreversible actions always require your explicit confirmation dialog.
+            </p>
+          </div>
+          <span class="pill-spec">4 Agents · 8 Actions · 4 Bridge Reads</span>
+        </div>
+
+        <p id="assistant-status" role="status" class="status-line">
+          Connecting the Open Agentic Web browser runtime… You can use the full workstation workbench above directly at any time.
+        </p>
+
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model &amp; BYOK router settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        <strong>RigForge Open</strong> · Open Agentic Web Challenge (MIT License) ·
+        Public artifacts: <a href="./agent-manifest.json">agent-manifest.json</a> ·
+        <a href="./rigforge_architect.network.json">rigforge_architect.network.json</a> ·
+        <a href="./links.json">links.json</a> ·
+        <a href="./.well-known/agent-card.json">A2A Agent Card</a> ·
+        <a href="./bridge/agent-manifest.json">Cross-Origin Bridge</a>
+      </p>
+    </footer>
+  </body>
+</html>

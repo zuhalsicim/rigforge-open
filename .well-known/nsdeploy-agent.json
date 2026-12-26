@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "rigforge_architect",
+  "front_man": "rigforge_architect",
+  "available": false,
+  "reason": "This is a static zero-server Open Agentic Web bundle; cross-origin agents can invoke shared read actions through the action bridge."
+}

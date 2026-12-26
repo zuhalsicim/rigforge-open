@@ -1,0 +1,22 @@
+{
+  "name": "RigForge Open Architect",
+  "description": "Browser-native 4-agent PC hardware, local-AI VRAM quantization, and PCIe 5.1 / ATX 3.1 thermal & power architect conforming to Open Agentic Web MVP Profile 0.3.",
+  "url": "https://zuhalsicimkaradavut.com/rigforge-open/",
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false
+  },
+  "skills": [
+    {
+      "id": "vram_quant_sizing",
+      "name": "Local-AI VRAM & Quantization Sizing",
+      "description": "Compute exact GGUF/FP16 weights + KV-cache VRAM footprint and bandwidth-bound tok/s for Llama-3.3, Qwen2.5, DeepSeek-R1, Gemma 3, and FLUX.1."
+    },
+    {
+      "id": "atx31_thermal_audit",
+      "name": "ATX 3.1 Transient Power & Mechanical Clearance Audit",
+      "description": "Verify 2x PCIe CEM 5.1 GPU excursion spikes, GPU mm length fit, cooler height/TDP margins, and airflow pressure balance."
+    }
+  ]
+}

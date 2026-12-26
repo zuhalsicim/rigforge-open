@@ -1,0 +1,98 @@
+{
+  "brand": "RigForge Open Architect",
+  "networks": [
+    {
+      "name": "rigforge_architect",
+      "front_man": "rigforge_architect",
+      "hocon": "./rigforge_architect.network.json",
+      "description": "Design and verify PC gaming and local-AI workstations: calculate LLM VRAM + KV-cache tok/s, audit PCIe 5.1 / ATX 3.1 2x transient power spikes and chassis clearances, and seal SHA-256 BOM quotes.",
+      "tags": [
+        "agentified-website",
+        "hardware-engineering",
+        "local-ai",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "Inspect the current workstation build: does Qwen2.5 32B Q4_K_M at 16k context fit in VRAM, and what is the ATX 3.1 transient power margin?",
+        "Find all GPUs in the catalog with at least 24GB VRAM under €1,900 and compare their memory bandwidth and length.",
+        "Switch the GPU to an RTX 5090 32GB in the current compact mATX case and tell me what fails mechanically or thermally.",
+        "Apply the quiet_24gb_ai preset and seal a SHA-256 BOM quote labeled 'Studio LLM Node' for Zuhal Karadavut.",
+        "Ask Agent Atlas to check RigForge Open's Open Agentic Web conformance metadata."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://agent-atlas-phi.vercel.app",
+    "https://montbaga.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts only verified Open Agentic Web peers in allowed_peers after explicit visitor consent on a consent card. Private sly_data and visitor BYOK credentials are never sent to peers."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "rigforge_architect",
+    "front_man": "rigforge_architect",
+    "available": false,
+    "reason": "This is a static zero-server Open Agentic Web bundle; cross-origin agents can invoke shared read actions through the action bridge."
+  },
+  "theme": {
+    "primary": "#10b981"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "rigforge_architect",
+        "front_man": "rigforge_architect",
+        "aliases": [
+          "rigforge_architect",
+          "rigforge_open"
+        ],
+        "url": "rigforge_architect"
+      }
+    ],
+    "imports": [
+      {
+        "alias": "agent_atlas",
+        "url": "https://agent-atlas-phi.vercel.app/agent_atlas"
+      },
+      {
+        "alias": "agent_customs",
+        "url": "https://montbaga.github.io/agent-customs/agent_customs"
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_rigforge_state",
+      "search_parts_catalog",
+      "analyze_vram_thermal",
+      "quote_workstation_build",
+      "select_rig_part",
+      "apply_preset_rig",
+      "commit_signed_bom_quote",
+      "revoke_bom_quote"
+    ]
+  }
+}
